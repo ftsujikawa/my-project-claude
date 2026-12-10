@@ -1,95 +1,95 @@
-# Project Configuration
+<!-- i18n-source: 02-memory/project-CLAUDE.md -->
+<!-- i18n-source-sha: 7f2e773 -->
+<!-- i18n-date: 2026-04-27 -->
 
-## Project Overview
-- **Name**: E-commerce Platform
-- **Tech Stack**: Node.js, PostgreSQL, React 18, Docker
-- **Team Size**: 5 developers
-- **Deadline**: Q4 2025
+# プロジェクト設定
 
-## Architecture
+## プロジェクト概要
+- **名称**: E コマースプラットフォーム
+- **技術スタック**: Node.js、PostgreSQL、React 18、Docker
+- **チーム規模**: 開発者 5 名
+- **デッドライン**: 2025 年第 4 四半期
+
+## アーキテクチャ
 @docs/architecture.md
 @docs/api-standards.md
 @docs/database-schema.md
 
-## Development Standards
+## 開発標準
 
-### Code Style
-- Use Prettier for formatting
-- Use ESLint with airbnb config
-- Maximum line length: 100 characters
-- Use 2-space indentation
+### コードスタイル
+- フォーマットには Prettier を使う
+- ESLint（airbnb config）を使う
+- 1 行の最大長: 100 文字
+- インデント: スペース 2 個
 
-### Naming Conventions
-- **Files**: kebab-case (user-controller.js)
-- **Classes**: PascalCase (UserService)
-- **Functions/Variables**: camelCase (getUserById)
-- **Constants**: UPPER_SNAKE_CASE (API_BASE_URL)
-- **Database Tables**: snake_case (user_accounts)
+### 命名規則
+- **ファイル**: kebab-case（user-controller.js）
+- **クラス**: PascalCase（UserService）
+- **関数／変数**: camelCase（getUserById）
+- **定数**: UPPER_SNAKE_CASE（API_BASE_URL）
+- **データベーステーブル**: snake_case（user_accounts）
 
-### Git Workflow
-- Branch names: `feature/description` or `fix/description`
-- Commit messages: Follow conventional commits
-- PR required before merge
-- All CI/CD checks must pass
-- Minimum 1 approval required
+### Git ワークフロー
+- ブランチ名: `feature/description` または `fix/description`
+- コミットメッセージ: Conventional Commits に従う
+- マージ前に PR が必要
+- すべての CI/CD チェックを通す
+- 最低 1 名の承認が必要
 
-### Testing Requirements
-- Minimum 80% code coverage
-- All critical paths must have tests
-- Use Jest for unit tests
-- Use Cypress for E2E tests
-- Test filenames: `*.test.ts` or `*.spec.ts`
+### テスト要件
+- コードカバレッジ最低 80%
+- すべての主要パスにテストが必要
+- ユニットテストには Jest を使う
+- E2E テストには Cypress を使う
+- テストファイル名: `*.test.ts` または `*.spec.ts`
 
-### API Standards
-- RESTful endpoints only
-- JSON request/response
-- Use HTTP status codes correctly
-- Version API endpoints: `/api/v1/`
-- Document all endpoints with examples
+### API 標準
+- RESTful エンドポイントのみ
+- リクエスト／レスポンスは JSON
+- HTTP ステータスコードを正しく使う
+- API はバージョン付きエンドポイント: `/api/v1/`
+- 全エンドポイントに例付きドキュメントを用意する
 
-### Database
-- Use migrations for schema changes
-- Never hardcode credentials
-- Use connection pooling
-- Enable query logging in development
-- Regular backups required
+### データベース
+- スキーマ変更にはマイグレーションを使う
+- 認証情報をハードコードしない
+- コネクションプーリングを使う
+- 開発環境ではクエリログを有効化する
+- 定期的なバックアップを必須とする
 
-### Deployment
-- Docker-based deployment
-- Kubernetes orchestration
-- Blue-green deployment strategy
-- Automatic rollback on failure
-- Database migrations run before deploy
+### デプロイ
+- Docker ベースのデプロイ
+- Kubernetes によるオーケストレーション
+- Blue-Green デプロイ戦略
+- 失敗時は自動ロールバック
+- データベースマイグレーションはデプロイ前に実行する
 
-## Common Commands
+## よく使うコマンド
 
-| Command | Purpose |
-|---------|---------|
-| `npm run dev` | Start development server |
-| `npm test` | Run test suite |
-| `npm run lint` | Check code style |
-| `npm run build` | Build for production |
-| `npm run migrate` | Run database migrations |
+| コマンド | 用途 |
+|---------|------|
+| `npm run dev` | 開発サーバを起動 |
+| `npm test` | テストスイートを実行 |
+| `npm run lint` | コードスタイルを確認 |
+| `npm run build` | 本番向けビルド |
+| `npm run migrate` | データベースマイグレーションを実行 |
 
-## Team Contacts
+## チーム連絡先
 - Tech Lead: Sarah Chen (@sarah.chen)
 - Product Manager: Mike Johnson (@mike.j)
 - DevOps: Alex Kim (@alex.k)
 
-## Known Issues & Workarounds
-- PostgreSQL connection pooling limited to 20 during peak hours
-- Workaround: Implement query queuing
-- Safari 14 compatibility issues with async generators
-- Workaround: Use Babel transpiler
+## 既知の問題と回避策
+- ピーク時、PostgreSQL のコネクションプールが 20 に制限される
+- 回避策: クエリのキューイングを実装する
+- Safari 14 で async generator の互換性問題
+- 回避策: Babel トランスパイラを使う
 
-## Related Projects
+## 関連プロジェクト
 - Analytics Dashboard: `/projects/analytics`
 - Mobile App: `/projects/mobile`
 - Admin Panel: `/projects/admin`
 
 ---
-**Last Updated**: August 4, 2026
-**Claude Code Version**: 2.1.220
-**Sources**:
-- https://code.claude.com/docs/en/memory
-**Compatible Models**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5
+**Last Updated**: April 9, 2026
