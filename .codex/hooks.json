@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "'/home/ubuntu/src/claude/my-project-claude/.codex/hooks/format-code.sh'"
+            "command": "\"$(git rev-parse --show-toplevel)/.codex/hooks/format-code.sh\""
           }
         ]
       },
@@ -15,7 +15,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "'/home/ubuntu/src/claude/my-project-claude/.codex/hooks/git-check.sh'"
+            "command": "\"$(git rev-parse --show-toplevel)/.codex/hooks/git-check.sh\""
           }
         ]
       }

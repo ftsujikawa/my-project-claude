@@ -24,7 +24,7 @@
     "filesystem": {
       "type": "stdio",
       "command": "npx",
-      "args": ["@modelcontextprotocol/server-filesystem", "/home/ubuntu/src/claude/claude-howto"]
+      "args": ["@modelcontextprotocol/server-filesystem", "../claude-howto"]
     }
   }
 }

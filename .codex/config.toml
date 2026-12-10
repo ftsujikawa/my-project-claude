@@ -2,7 +2,7 @@
 command = "npx"
 args = [
     "@modelcontextprotocol/server-filesystem",
-    "/home/ubuntu/src/claude/claude-howto",
+    "../claude-howto",
 ]
 
 [mcp_servers.github]
