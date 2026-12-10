@@ -69,6 +69,41 @@ description: セキュリティ、パフォーマンス、品質分析を含む�
 #### 保守性（問題が見つかった場合）
 改善案を含め保守性の問題を列挙
 
+## 補助スクリプト
+
+`scripts/` 配下（このスキルのベースディレクトリからの相対パス）に、保守性の指摘を数値で裏付けるためのスクリプトがある。
+どちらも正規表現ベースの簡易解析で、**Python ファイル専用**。他言語のファイルには使わない（`def` / `class` を数えるため結果が無意味になる）。
+
+### analyze-metrics.py: 単一ファイルの概要
+
+レビュー対象の Python ファイルが大きい、または複雑そうなときに、指摘の前に全体像を掴むために使う。
+
+```bash
+python3 <skill-dir>/scripts/analyze-metrics.py path/to/file.py
+```
+
+```
+functions: 6.00
+classes: 0.00
+avg_line_length: 31.80
+complexity_score: 25.00
+```
+
+`complexity_score` は分岐キーワード（`if`/`for`/`while`/`and`/`or` など）の出現数。ファイル間の相対比較の目安であり、関数単位の循環的複雑度ではない。
+
+### compare-complexity.py: 変更前後の比較
+
+リファクタリングの PR で「本当に単純になったか」を確認するときに使う。変更前のファイルは git から取り出す。
+
+```bash
+git show main:path/to/file.py > /tmp/before.py
+python3 <skill-dir>/scripts/compare-complexity.py /tmp/before.py path/to/file.py
+```
+
+循環的複雑度・認知的複雑度・保守性指数（0-100）・行数の変化と、改善/悪化の判定を出力する。
+判定はあくまで目安なので、レビューでは数値の変化を根拠の一つとして示し、結論はコードを読んで判断する。
+
 ## バージョン履歴
 
+- v1.1.0 (2026-12-11): 補助スクリプト（analyze-metrics.py、compare-complexity.py）の使い方を追加
 - v1.0.0 (2024-12-10): セキュリティ、パフォーマンス、品質、保守性分析を含む初回リリース
