@@ -1,26 +1,26 @@
----
-description: Analyze code for performance issues and suggest optimizations
----
-
-# Code Optimization
-
-Review the provided code for the following issues in order of priority:
-
-1. **Performance bottlenecks** - identify O(n²) operations, inefficient loops
-2. **Memory leaks** - find unreleased resources, circular references
-3. **Algorithm improvements** - suggest better algorithms or data structures
-4. **Caching opportunities** - identify repeated computations
-5. **Concurrency issues** - find race conditions or threading problems
-
-Format your response with:
-- Issue severity (Critical/High/Medium/Low)
-- Location in code
-- Explanation
-- Recommended fix with code example
+<!-- i18n-source: 01-slash-commands/optimize.md -->
+<!-- i18n-source-sha: 7f2e773 -->
+<!-- i18n-date: 2026-04-27 -->
 
 ---
-**Last Updated**: August 4, 2026
-**Claude Code Version**: 2.1.220
-**Sources**:
-- https://code.claude.com/docs/en/commands
-**Compatible Models**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5
+description: コードのパフォーマンス上の問題を分析し、最適化案を提示する
+---
+
+# コード最適化
+
+提示されたコードについて、優先度の高い順に以下の項目をレビューする:
+
+1. **パフォーマンスのボトルネック** — O(n²) の処理や非効率なループを特定する
+2. **メモリリーク** — 解放されていないリソースや循環参照を発見する
+3. **アルゴリズムの改善** — より良いアルゴリズムやデータ構造を提案する
+4. **キャッシュ可能な箇所** — 繰り返される計算を特定する
+5. **並行性の問題** — 競合状態やスレッディングの問題を発見する
+
+回答は次の形式でまとめる:
+- 問題の重大度（Critical／High／Medium／Low）
+- コード上の該当箇所
+- 説明
+- 推奨される修正案とコード例
+
+---
+**Last Updated**: April 9, 2026
