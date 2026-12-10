@@ -92,7 +92,7 @@ def handle_stop(data: dict) -> None:
             with open(state_file, "r") as f:
                 state = json.load(f)
                 pre_tokens = state.get("pre_tokens", 0)
-        except (json.JSONDecodeError, IOError):
+        except (OSError, json.JSONDecodeError):
             pass
 
     # Calculate delta

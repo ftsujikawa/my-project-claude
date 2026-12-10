@@ -1,5 +1,5 @@
 #!/bin/bash
-CMD=$(echo "${CLAUDE_TOOL_INPUT:-}" | jq -r '.command') 
+CMD=$(echo "${CLAUDE_TOOL_INPUT:-}" | jq -r '.command')
 
 # --no-verify禁止
 if echo "$CMD" | grep -q "\-\-no\-verify"; then
