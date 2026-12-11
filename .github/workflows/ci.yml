@@ -36,3 +36,20 @@ jobs:
 
       - name: Run all checks
         run: pre-commit run --all-files --show-diff-on-failure --color=always
+
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "26"
+          cache: npm
+
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run build
+      # Fails below the 80% coverage floor set in jest.config.cjs (project testing standard).
+      - run: npm run test:coverage
