@@ -91,5 +91,8 @@
 - Mobile App: `/projects/mobile`
 - Admin Panel: `/projects/admin`
 
+## Brave Web Search
+- Web検索は明示指示時のみ
+
 ---
 **Last Updated**: April 9, 2026
