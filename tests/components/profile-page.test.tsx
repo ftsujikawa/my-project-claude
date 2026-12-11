@@ -30,6 +30,15 @@ describe('ProfilePage', () => {
     expect(screen.getByText('週末はキャンプ用品を探しています。')).toBeInTheDocument();
   });
 
+  it('省略表示されても、ユーザー名の全体を title で確認できる', () => {
+    renderPage({ username: 'taro_yamada_official_account' });
+
+    expect(screen.getByText('@taro_yamada_official_account')).toHaveAttribute(
+      'title',
+      '@taro_yamada_official_account',
+    );
+  });
+
   it('アバター画像に代替テキストを付ける', () => {
     renderPage();
 
@@ -115,6 +124,13 @@ describe('ProfilePage styles', () => {
   it('モバイルファーストで、幅を広げる方向にだけブレークポイントを置く', () => {
     expect(css).toMatch(/@media \(min-width: \d+px\)/);
     expect(css).not.toMatch(/@media[^{]*max-width/);
+  });
+
+  it('ユーザー名は折り返さず 1 行に収め、はみ出た分は省略記号で表示する', () => {
+    const rule = css.match(/\.username \{[^}]*\}/)?.[0] ?? '';
+    expect(rule).toMatch(/white-space: nowrap/);
+    expect(rule).toMatch(/overflow: hidden/);
+    expect(rule).toMatch(/text-overflow: ellipsis/);
   });
 
   it('長いメールアドレスや URL で横にはみ出さない', () => {
