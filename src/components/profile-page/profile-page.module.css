@@ -65,9 +65,18 @@
   line-height: 1.3;
 }
 
+/*
+ * Handles are long, unbroken strings: wrapping them splits words mid-way (e.g. "accoun/t"), so keep
+ * one line and truncate. The full handle stays available via the title attribute.
+ * align-self: stretch gives the line the card's width, since .summary centers its children.
+ */
 .username {
+  align-self: stretch;
   margin: 4px 0 0;
+  overflow: hidden;
   color: #59636e;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .bio {

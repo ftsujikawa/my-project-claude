@@ -57,7 +57,9 @@ export default function ProfilePage({ profile, onEdit }: ProfilePageProps) {
         <h1 id={titleId} className={styles.name}>
           {profile.displayName}
         </h1>
-        <p className={styles.username}>@{profile.username}</p>
+        <p className={styles.username} title={`@${profile.username}`}>
+          @{profile.username}
+        </p>
         {profile.bio && <p className={styles.bio}>{profile.bio}</p>}
         {onEdit && (
           <button type="button" className={styles.editButton} onClick={onEdit}>
