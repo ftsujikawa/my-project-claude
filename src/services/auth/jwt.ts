@@ -1,0 +1,74 @@
+export type JwtPayload = Record<string, unknown> & { exp?: unknown };
+
+export interface ExpiryOptions {
+  /** Injected so tests and callers with a server-synced clock control "now". */
+  now?: () => number;
+  /** Treat the token as expired this many seconds early to absorb client/server clock skew. */
+  leewaySec?: number;
+}
+
+const BASE64URL_PATTERN = /^[A-Za-z0-9_-]+$/;
+
+const warn = (fn: string, reason: string): void => {
+  // The token itself is a credential, so only the reason is logged.
+  console.warn(`[DEBUG] ${new Date().toISOString()} ${fn}: ${reason}`);
+};
+
+const decodeBase64Url = (segment: string): string => {
+  const base64 = segment.replace(/-/g, '+').replace(/_/g, '/');
+  const padded = base64.padEnd(base64.length + ((4 - (base64.length % 4)) % 4), '=');
+  const bytes = Uint8Array.from(atob(padded), (char) => char.charCodeAt(0));
+  // atob yields one char per byte; JWT payloads are UTF-8, so multibyte names need decoding.
+  return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+};
+
+/**
+ * Reads the payload without verifying the signature: the client holds no key, so the server
+ * stays the authority. Use the result for UI decisions only, never for access control.
+ *
+ * Returns null instead of throwing so a corrupted stored token logs the user out rather than
+ * crashing the app.
+ */
+export const decodeJwt = (token: string): JwtPayload | null => {
+  const segments = token.split('.');
+  if (segments.length !== 3) {
+    warn('decodeJwt', `expected 3 segments, got ${segments.length}`);
+    return null;
+  }
+
+  const [, payloadSegment] = segments;
+  if (!BASE64URL_PATTERN.test(payloadSegment)) {
+    warn('decodeJwt', 'payload is not base64url');
+    return null;
+  }
+
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(decodeBase64Url(payloadSegment));
+  } catch (error) {
+    warn('decodeJwt', `payload could not be decoded: ${(error as Error).message}`);
+    return null;
+  }
+
+  if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
+    warn('decodeJwt', 'payload is not a JSON object');
+    return null;
+  }
+  return parsed as JwtPayload;
+};
+
+/** Tokens without a usable exp count as expired: failing closed avoids sending stale credentials. */
+export const isTokenExpired = (
+  token: string,
+  { now = Date.now, leewaySec = 0 }: ExpiryOptions = {},
+): boolean => {
+  const payload = decodeJwt(token);
+  if (payload === null) return true;
+
+  if (typeof payload.exp !== 'number') {
+    warn('isTokenExpired', 'exp claim is missing or not a number');
+    return true;
+  }
+  const nowSec = now() / 1000;
+  return payload.exp - leewaySec <= nowSec;
+};
