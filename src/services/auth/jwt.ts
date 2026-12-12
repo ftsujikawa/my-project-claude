@@ -7,7 +7,8 @@ export interface ExpiryOptions {
   leewaySec?: number;
 }
 
-const BASE64URL_PATTERN = /^[A-Za-z0-9_-]+$/;
+// RFC 7515 forbids padding, but some issuers emit it anyway; rejecting it would log users out.
+const BASE64URL_PATTERN = /^[A-Za-z0-9_-]+={0,2}$/;
 
 const warn = (fn: string, reason: string): void => {
   // The token itself is a credential, so only the reason is logged.
@@ -15,7 +16,7 @@ const warn = (fn: string, reason: string): void => {
 };
 
 const decodeBase64Url = (segment: string): string => {
-  const base64 = segment.replace(/-/g, '+').replace(/_/g, '/');
+  const base64 = segment.replace(/=+$/, '').replace(/-/g, '+').replace(/_/g, '/');
   const padded = base64.padEnd(base64.length + ((4 - (base64.length % 4)) % 4), '=');
   const bytes = Uint8Array.from(atob(padded), (char) => char.charCodeAt(0));
   // atob yields one char per byte; JWT payloads are UTF-8, so multibyte names need decoding.
@@ -46,7 +47,9 @@ export const decodeJwt = (token: string): JwtPayload | null => {
   try {
     parsed = JSON.parse(decodeBase64Url(payloadSegment));
   } catch (error) {
-    warn('decodeJwt', `payload could not be decoded: ${(error as Error).message}`);
+    // Only the error type: JSON.parse messages quote the input, which would leak claims.
+    const kind = error instanceof Error ? error.name : typeof error;
+    warn('decodeJwt', `payload could not be decoded (${kind})`);
     return null;
   }
 
@@ -70,5 +73,6 @@ export const isTokenExpired = (
     return true;
   }
   const nowSec = now() / 1000;
-  return payload.exp - leewaySec <= nowSec;
+  // A negative leeway would extend the token's life past exp, defeating the fail-closed rule.
+  return payload.exp - Math.max(0, leewaySec) <= nowSec;
 };

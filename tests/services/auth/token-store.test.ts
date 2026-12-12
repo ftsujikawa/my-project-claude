@@ -121,6 +121,22 @@ describe('createTokenStore', () => {
     );
   });
 
+  it('Error 以外の値が投げられても、その内容をログに残す', () => {
+    const failing: TokenStorage = {
+      getItem: () => null,
+      setItem: () => {
+        // Some polyfills and injected stubs throw plain strings rather than Error objects.
+        throw 'denied';
+      },
+      removeItem: () => {},
+    };
+    const store = createTokenStore({ storage: failing, now: () => NOW_MS });
+
+    store.save(createJwt({ exp: NOW_SEC + 60 }));
+
+    expect(console.warn).toHaveBeenCalledWith(expect.stringContaining('denied'), 'denied');
+  });
+
   it('オプションを省略すると localStorage を使う', () => {
     const store = createTokenStore();
     const token = createJwt({ exp: Math.floor(Date.now() / 1000) + 3600 });

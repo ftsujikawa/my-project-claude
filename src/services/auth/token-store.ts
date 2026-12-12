@@ -18,8 +18,9 @@ export interface TokenStore {
 const DEFAULT_KEY = 'auth.accessToken';
 
 const warn = (fn: string, error: unknown): void => {
+  const reason = error instanceof Error ? error.message : String(error);
   console.warn(
-    `[DEBUG] ${new Date().toISOString()} tokenStore.${fn}: storage failed: ${(error as Error).message}`,
+    `[DEBUG] ${new Date().toISOString()} tokenStore.${fn}: storage failed: ${reason}`,
     error,
   );
 };
@@ -34,12 +35,16 @@ export const createTokenStore = ({
   now,
   leewaySec,
 }: TokenStoreOptions = {}): TokenStore => {
-  // Resolved lazily so importing this module never touches localStorage (e.g. during SSR).
-  const resolveStorage = (): TokenStorage => storage ?? window.localStorage;
+  /**
+   * Resolved lazily so importing this module never touches localStorage. Without `window`
+   * (SSR) there is simply no token, which is expected rather than a storage failure.
+   */
+  const resolveStorage = (): TokenStorage | null =>
+    storage ?? (typeof window === 'undefined' ? null : window.localStorage);
 
   const clear = (): void => {
     try {
-      resolveStorage().removeItem(key);
+      resolveStorage()?.removeItem(key);
     } catch (error) {
       warn('clear', error);
     }
@@ -47,7 +52,7 @@ export const createTokenStore = ({
 
   const save = (token: string): void => {
     try {
-      resolveStorage().setItem(key, token);
+      resolveStorage()?.setItem(key, token);
     } catch (error) {
       warn('save', error);
     }
@@ -56,7 +61,7 @@ export const createTokenStore = ({
   const get = (): string | null => {
     let token: string | null;
     try {
-      token = resolveStorage().getItem(key);
+      token = resolveStorage()?.getItem(key) ?? null;
     } catch (error) {
       warn('get', error);
       return null;
