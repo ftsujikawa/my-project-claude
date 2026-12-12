@@ -1,98 +1,50 @@
-<!-- i18n-source: 02-memory/project-CLAUDE.md -->
-<!-- i18n-source-sha: 7f2e773 -->
-<!-- i18n-date: 2026-04-27 -->
+# Project Instructions
 
-# プロジェクト設定
+(プロジェクト共通の指示)
 
-## プロジェクト概要
-- **名称**: E コマースプラットフォーム
-- **技術スタック**: Node.js、PostgreSQL、React 18、Docker
-- **チーム規模**: 開発者 5 名
-- **デッドライン**: 2025 年第 4 四半期
+## Git Workflow
 
-## アーキテクチャ
-@docs/architecture.md
-@docs/api-standards.md
-@docs/database-schema.md
+- ブランチ命名: feature/*, fix/*, chore/*, exp/*
+- Issue関連ブランチ: feature/issue-<番号>
+- コミットメッセージ: Conventional Commits (feat: fix: chore: refactor: test: docs:)
+- mainへの直接コミット禁止
+- PR作成前に必ずlint+testを実行
 
-## 開発標準
+## Issue駆動開発フロー
 
-### コードスタイル
-- フォーマットには Prettier を使う
-- ESLint（airbnb config）を使う
-- 1 行の最大長: 100 文字
-- インデント: スペース 2 個
+Issue番号を指定された場合:
+1. `gh issue view <番号>` で内容を読む
+2. `feature/issue-<番号>` ブランチを作成
+3. 実装
+4. lint+testをパスさせる
+5. Conventional Commitsでコミット
+6. `gh pr create` でIssueを参照するPRを作成
 
-### 命名規則
-- **ファイル**: kebab-case（user-controller.js）
-- **クラス**: PascalCase（UserService）
-- **関数／変数**: camelCase（getUserById）
-- **定数**: UPPER_SNAKE_CASE（API_BASE_URL）
-- **データベーステーブル**: snake_case（user_accounts）
+## コミットメッセージフォーマット
 
-### Git ワークフロー
-- ブランチ名: `feature/description` または `fix/description`
-- コミットメッセージ: Conventional Commits に従う
-- マージ前に PR が必要
-- すべての CI/CD チェックを通す
-- 最低 1 名の承認が必要
+```
+<type>(<scope>): <subject>
 
-### テスト要件
-- コードカバレッジ最低 80%
-- すべての主要パスにテストが必要
-- ユニットテストには Jest を使う
-- E2E テストには Cypress を使う
-- テストファイル名: `*.test.ts` または `*.spec.ts`
+<body>
 
-### API 標準
-- RESTful エンドポイントのみ
-- リクエスト／レスポンスは JSON
-- HTTP ステータスコードを正しく使う
-- API はバージョン付きエンドポイント: `/api/v1/`
-- 全エンドポイントに例付きドキュメントを用意する
+<footer>
+```
 
-### データベース
-- スキーマ変更にはマイグレーションを使う
-- 認証情報をハードコードしない
-- コネクションプーリングを使う
-- 開発環境ではクエリログを有効化する
-- 定期的なバックアップを必須とする
+Types:
+- feat: 新機能
+- fix: バグ修正
+- chore: 設定変更、依存関係更新
+- docs: ドキュメント更新
+- refactor: リファクタリング
+- test: テスト追加・修正
+- perf: パフォーマンス改善
 
-### デプロイ
-- Docker ベースのデプロイ
-- Kubernetes によるオーケストレーション
-- Blue-Green デプロイ戦略
-- 失敗時は自動ロールバック
-- データベースマイグレーションはデプロイ前に実行する
+## 危険な操作
 
-## よく使うコマンド
+以下は `.claude/settings.json` の `deny` リストで禁止されています。明示的に外さない限り実行されません。
 
-| コマンド | 用途 |
-|---------|------|
-| `npm run dev` | 開発サーバを起動 |
-| `npm test` | テストスイートを実行 |
-| `npm run lint` | コードスタイルを確認 |
-| `npm run build` | 本番向けビルド |
-| `npm run migrate` | データベースマイグレーションを実行 |
-
-## チーム連絡先
-- Tech Lead: Sarah Chen (@sarah.chen)
-- Product Manager: Mike Johnson (@mike.j)
-- DevOps: Alex Kim (@alex.k)
-
-## 既知の問題と回避策
-- ピーク時、PostgreSQL のコネクションプールが 20 に制限される
-- 回避策: クエリのキューイングを実装する
-- Safari 14 で async generator の互換性問題
-- 回避策: Babel トランスパイラを使う
-
-## 関連プロジェクト
-- Analytics Dashboard: `/projects/analytics`
-- Mobile App: `/projects/mobile`
-- Admin Panel: `/projects/admin`
-
-## Brave Web Search
-- Web検索は明示指示時のみ
-
----
-**Last Updated**: April 9, 2026
+- `git push --force` / `git push -f`
+- `git reset --hard`
+- `git clean -fd`
+- `git branch -D`
+- `git checkout --`
